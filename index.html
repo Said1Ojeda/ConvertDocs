@@ -383,11 +383,17 @@
             </div>
         </div>
 
-        <div class="mb-4 text-center">
-            <span class="ins-hint">
-                <i class="fa-solid fa-hand-pointer"></i>
-                Toca una página del documento y las nuevas quedan justo después de ella
-            </span>
+        <div class="ins-ayuda mb-4">
+            <p class="ins-slot-title"><span class="ins-step">4</span> Revisa cómo queda y acomoda si hace falta</p>
+            <div class="ins-ayuda-row">
+                <span class="ins-hint">
+                    <i class="fa-solid fa-hand-pointer"></i>
+                    <span id="ins-hint-txt">Arrastra cualquier página para cambiarla de lugar</span>
+                </span>
+                <button type="button" id="ins-restablecer" class="ins-chip hidden" title="Quita los movimientos hechos a mano">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> Deshacer movimientos
+                </button>
+            </div>
         </div>
 
         <div id="ins-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>

@@ -391,10 +391,9 @@
     transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, border-color .15s;
 }
 .dark .ins-card { background: #1f2937; border-color: #374151; }
-.ins-card[data-despues]:hover { transform: translateY(-3px); border-color: #5eead4; box-shadow: 0 8px 22px rgba(13,148,136,.15); }
-.ins-card.punto { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,.18); }
+@media (hover: hover) { .ins-card[data-item]:hover { transform: translateY(-3px); border-color: #5eead4; box-shadow: 0 8px 22px rgba(13,148,136,.15); } }
 .ins-card.nueva {
-    border-color: #14b8a6; background: #f0fdfa; cursor: default;
+    border-color: #14b8a6; background: #f0fdfa;
     animation: cardIn .28s cubic-bezier(.34,1.56,.64,1) both;
 }
 .dark .ins-card.nueva { background: rgba(20,184,166,.1); border-color: #14b8a6; }
@@ -414,16 +413,18 @@
     background: rgba(0,0,0,.5); color: #fff; font-size: 10px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; pointer-events: none;
 }
-.ins-card.nueva .ins-num, .ins-card.punto .ins-num { background: #0d9488; }
+.ins-card.nueva .ins-num { background: #0d9488; }
 .ins-tag {
     position: absolute; top: 7px; left: 7px; padding: 2px 8px; border-radius: 99px;
     background: #0d9488; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
     pointer-events: none; box-shadow: 0 2px 6px rgba(13,148,136,.4);
 }
 .ins-foot {
-    padding: 6px 6px 7px; border-top: 1px solid #f3f4f6; text-align: center;
-    font-size: 10px; font-weight: 600; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: space-between; gap: 2px;
+    padding: 4px; border-top: 1px solid #f3f4f6;
+    font-size: 10px; font-weight: 600; color: #9ca3af;
 }
+.ins-foot span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dark .ins-foot { border-top-color: #374151; }
 .ins-card.nueva .ins-foot { color: #0d9488; border-top-color: #ccfbf1; }
 .dark .ins-card.nueva .ins-foot { color: #2dd4bf; border-top-color: rgba(20,184,166,.25); }
@@ -470,4 +471,44 @@ label.ins-hueco:hover { border-color: #0d9488; }
     .ins-btn-main, .ins-btn-sec { justify-content: center; width: 100%; }
     .ins-rango { width: 100%; }
     .ins-tools-group { width: 100%; }
+}
+
+/* insertar, mover paginas */
+.ins-ayuda { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ins-ayuda .ins-slot-title { margin-bottom: 0; }
+.ins-ayuda-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.ins-chip.hidden { display: none; }
+
+.ins-card[data-item] { cursor: grab; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.ins-card img { pointer-events: none; -webkit-user-drag: none; }
+.ins-card.presionando { transform: scale(.95); transition: transform .3s ease; }
+
+.ins-mover {
+    width: 26px; height: 26px; border-radius: 8px; border: 0; flex-shrink: 0; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+    background: transparent; color: #9ca3af; transition: background .15s, color .15s;
+}
+.ins-mover:hover:not(:disabled) { background: #ccfbf1; color: #0d9488; }
+.dark .ins-mover:hover:not(:disabled) { background: rgba(20,184,166,.15); color: #2dd4bf; }
+.ins-mover:disabled { opacity: .25; cursor: default; }
+
+/* la tarjeta que se esta moviendo deja su lugar marcado */
+.ins-card.ins-hueco-drag { border-style: dashed; border-color: #14b8a6; background: rgba(20,184,166,.08); box-shadow: none; }
+.ins-card.ins-hueco-drag > * { visibility: hidden; }
+.ins-card.ins-llegando { visibility: hidden; }
+
+.ins-fantasma {
+    position: fixed; left: 0; top: 0; z-index: 70; margin: 0;
+    pointer-events: none; will-change: transform; animation: none !important;
+    border-color: #0d9488 !important; box-shadow: 0 22px 45px rgba(0,0,0,.28) !important; opacity: .96;
+}
+body.ins-arrastrando { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+body.ins-arrastrando .ins-card { cursor: grabbing; }
+body.ins-arrastrando #ins-action-bar { opacity: 0; pointer-events: none; }
+#ins-action-bar { transition: opacity .15s; }
+
+.ins-card.recien { animation: insFlash .8s ease; }
+@keyframes insFlash {
+    0% { box-shadow: 0 0 0 0 rgba(13,148,136,.55); }
+    100% { box-shadow: 0 0 0 16px rgba(13,148,136,0); }
 }

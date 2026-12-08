@@ -35,9 +35,11 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 ### Insertar páginas
 
 - Se sube el documento principal y el PDF que va en medio.
-- Se escribe después de qué página van, o se toca la página en la vista previa.
+- Se escribe después de qué página van y todas entran juntas ahí.
 - Se puede meter el PDF completo o solo algunas páginas, por ejemplo `1-2` o `3, 1` para cambiarles el orden.
 - La vista previa enseña cómo queda el documento y qué número le toca a cada página.
+- Cualquier página se puede arrastrar a otro lugar con el mouse. En el cel se deja presionada un momento y luego se arrastra, y si se lleva hasta arriba o abajo la pantalla se mueve sola.
+- Cada página también tiene flechitas para moverla un lugar, y "Deshacer movimientos" regresa todo al orden original.
 - Con "Insertar otro en este" el resultado pasa a ser el principal, para meterle más cosas en otras partes.
 - El documento principal no se arma de nuevo, solo se le agregan las páginas, así que no pierde sus marcadores.
 
