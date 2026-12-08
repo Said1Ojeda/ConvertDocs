@@ -19,6 +19,7 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 | PDF a Word con formato | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
 | PDF a Excel | No | Usa ConvertAPI. |
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
+| Insertar páginas | Sí | Mete un PDF en medio de otro, después de la página que se escoja. |
 | Editar / separar PDF | Sí | Se escogen las páginas que se quedan o las que se van, se giran, se ponen en vertical u horizontal y se cambian de orden. |
 | JPG / PNG a PDF | Sí | Cada imagen queda como una página. |
 
@@ -30,6 +31,15 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 - Se pueden escoger por rango, por ejemplo `1-3, 5, 8-10`.
 - La lupa abre la página en grande y ahí también se puede girar.
 - Guardar todo descarga el PDF completo con los giros y el orden nuevo.
+
+### Insertar páginas
+
+- Se sube el documento principal y el PDF que va en medio.
+- Se escribe después de qué página van, o se toca la página en la vista previa.
+- Se puede meter el PDF completo o solo algunas páginas, por ejemplo `1-2` o `3, 1` para cambiarles el orden.
+- La vista previa enseña cómo queda el documento y qué número le toca a cada página.
+- Con "Insertar otro en este" el resultado pasa a ser el principal, para meterle más cosas en otras partes.
+- El documento principal no se arma de nuevo, solo se le agregan las páginas, así que no pierde sus marcadores.
 
 ### PDF a Word sin internet
 
@@ -88,6 +98,7 @@ js/
   docx.js           arma el .docx
   unir.js
   separar.js
+  insertar.js       meter un pdf en medio de otro
   imagenes.js
 vendor/             librerías locales
 ```

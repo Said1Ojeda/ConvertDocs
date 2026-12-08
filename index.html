@@ -63,6 +63,11 @@
             <h2 class="text-xl font-bold mb-1">Unir PDF</h2>
             <p class="text-sm text-gray-500">Combina archivos.</p>
         </div>
+        <div onclick="app.navigate('insert-pdf')" class="tool-card ins-home group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent transition-all duration-300">
+            <div class="ins-icon-home w-14 h-14 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-circle-plus text-2xl"></i></div>
+            <h2 class="text-xl font-bold mb-1">Insertar páginas</h2>
+            <p class="text-sm text-gray-500">Mete un PDF en medio de otro, en la página que digas.</p>
+        </div>
         <div onclick="app.navigate('split-pdf')" class="tool-card group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent hover:border-rose-500 transition-all duration-300">
             <div class="w-14 h-14 rounded-full bg-rose-50 dark:bg-rose-900/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-scissors text-2xl text-rose-500"></i></div>
             <h2 class="text-xl font-bold mb-1">Editar / Separar PDF</h2>
@@ -308,6 +313,105 @@
 </div>
 </div>
 
+<div id="insert-pdf" class="spa-section max-w-6xl mx-auto" tabindex="-1">
+<div class="animate__animated animate__fadeInUp">
+    <button onclick="app.navigate('home')" class="mb-6 text-gray-500 ins-hover-text font-semibold flex items-center gap-2 transition">
+        <i class="fa-solid fa-arrow-left"></i> Atrás
+    </button>
+
+    <div class="text-center mb-8">
+        <div class="ins-head-icon inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4">
+            <i class="fa-solid fa-file-circle-plus text-3xl"></i>
+        </div>
+        <h1 class="text-4xl font-black mb-2">Insertar páginas</h1>
+        <p class="text-gray-500 dark:text-gray-400 text-sm">Mete un PDF en medio de otro, justo en la página que necesitas</p>
+    </div>
+
+    <div class="ins-slots">
+        <div>
+            <p class="ins-slot-title"><span class="ins-step">1</span> Documento principal</p>
+            <label id="ins-base-label" class="drop-label ins-drop-zone">
+                <input type="file" id="ins-base-input" accept="application/pdf" class="sr-only">
+                <i class="fa-solid fa-file-pdf ins-drop-ico"></i>
+                <p class="font-bold text-gray-700 dark:text-gray-200">El expediente completo</p>
+                <p class="text-sm text-gray-400">Suéltalo aquí o haz clic</p>
+                <span class="ins-drop-btn"><i class="fa-solid fa-folder-open mr-2"></i>Seleccionar PDF</span>
+            </label>
+            <div id="ins-base-file" class="ins-file hidden"></div>
+        </div>
+        <div>
+            <p class="ins-slot-title"><span class="ins-step">2</span> PDF a insertar</p>
+            <label id="ins-extra-label" class="drop-label ins-drop-zone">
+                <input type="file" id="ins-extra-input" accept="application/pdf" class="sr-only">
+                <i class="fa-solid fa-file-circle-plus ins-drop-ico"></i>
+                <p class="font-bold text-gray-700 dark:text-gray-200">Las páginas que van en medio</p>
+                <p class="text-sm text-gray-400">Suéltalo aquí o haz clic</p>
+                <span class="ins-drop-btn"><i class="fa-solid fa-folder-open mr-2"></i>Seleccionar PDF</span>
+            </label>
+            <div id="ins-extra-file" class="ins-file hidden"></div>
+        </div>
+    </div>
+    <div class="text-center">
+        <button type="button" id="ins-swap" class="ins-swap hidden" title="Por si los subiste al revés">
+            <i class="fa-solid fa-right-left"></i> Intercambiar
+        </button>
+    </div>
+
+    <div id="ins-editor" class="hidden mt-6">
+        <div class="ins-tools mb-4">
+            <div class="ins-tools-group">
+                <span class="ins-tools-title"><span class="ins-step">3</span> Insertar después de la página</span>
+                <div class="ins-tools-row">
+                    <div class="ins-stepper">
+                        <button type="button" id="ins-pos-menos" title="Una antes"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="ins-pos" min="0" inputmode="numeric" aria-label="Insertar después de la página">
+                        <button type="button" id="ins-pos-mas" title="Una después"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <span id="ins-pos-total" class="ins-pos-total"></span>
+                    <button type="button" id="ins-pos-inicio" class="ins-chip"><i class="fa-solid fa-backward-step"></i> Al inicio</button>
+                    <button type="button" id="ins-pos-final" class="ins-chip"><i class="fa-solid fa-forward-step"></i> Al final</button>
+                </div>
+                <span id="ins-donde" class="ins-donde"></span>
+            </div>
+            <div class="ins-tools-group">
+                <span class="ins-tools-title">Páginas a insertar</span>
+                <div class="ins-tools-row">
+                    <input type="text" id="ins-rango" class="ins-rango" autocomplete="off" aria-label="Páginas del PDF a insertar">
+                    <span id="ins-rango-info" class="ins-rango-info"></span>
+                </div>
+                <span class="ins-rango-info">Déjalo vacío para meterlo completo</span>
+            </div>
+        </div>
+
+        <div class="mb-4 text-center">
+            <span class="ins-hint">
+                <i class="fa-solid fa-hand-pointer"></i>
+                Toca una página del documento y las nuevas quedan justo después de ella
+            </span>
+        </div>
+
+        <div id="ins-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>
+    </div>
+
+    <div id="ins-action-bar" class="hidden mt-8">
+        <div class="ins-bar">
+            <div class="flex-1 min-w-0">
+                <p class="ins-bar-titulo text-sm font-bold text-gray-700 dark:text-gray-200">Así va a quedar</p>
+                <p id="ins-resumen" class="text-xs text-gray-400"></p>
+            </div>
+            <div class="ins-bar-btns flex gap-2 flex-wrap">
+                <button type="button" id="btn-ins-seguir" class="ins-btn-sec hidden" title="Usa el PDF que acabas de bajar como documento principal">
+                    <i class="fa-solid fa-repeat"></i> Insertar otro en este
+                </button>
+                <button type="button" id="btn-insert" class="ins-btn-main">
+                    <i class="fa-solid fa-file-circle-plus"></i> <span>Insertar y descargar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
 <div id="split-pdf" class="spa-section max-w-6xl mx-auto" tabindex="-1">
 <div class="animate__animated animate__fadeInUp">
     <button onclick="app.navigate('home')" class="mb-6 text-gray-500 hover:text-rose-500 font-semibold flex items-center gap-2 transition">
@@ -475,6 +579,7 @@
 <script src="js/word-local.js"></script>
 <script src="js/unir.js"></script>
 <script src="js/separar.js"></script>
+<script src="js/insertar.js"></script>
 <script src="js/imagenes.js"></script>
 <script src="js/main.js"></script>
 </body>
