@@ -17,6 +17,7 @@ Object.assign(app, {
             b.classList.toggle('active-view', b.dataset.wordMode === modo));
         document.getElementById('word-api-info').classList.toggle('hidden', modo !== 'api');
         document.getElementById('word-local-info').classList.toggle('hidden', modo !== 'local');
+        document.getElementById('word-formato-info').classList.toggle('hidden', modo !== 'formato');
         if (modo === 'api') this.checkCredits();
     },
 
@@ -32,7 +33,7 @@ Object.assign(app, {
             const p = this._ocrPendientes.get(id);
             if (!p) return;
             this._ocrPendientes.delete(id);
-            if (tipo === 'listo') p.resolve(e.data.texto);
+            if (tipo === 'listo') p.resolve(p.completo ? e.data : e.data.texto);
             else p.reject(new Error(e.data.error));
         };
         this._ocrWorker.onerror = (err) => {
@@ -44,11 +45,11 @@ Object.assign(app, {
         return this._ocrWorker;
     },
 
-    ocrImagen(buffer) {
+    ocrImagen(buffer, formato = false) {
         return new Promise((resolve, reject) => {
             const id = ++this._ocrId;
-            this._ocrPendientes.set(id, { resolve, reject });
-            this.ocrWorker().postMessage({ id, imagen: buffer }, [buffer]);
+            this._ocrPendientes.set(id, { resolve, reject, completo: formato });
+            this.ocrWorker().postMessage({ id, imagen: buffer, formato }, [buffer]);
         });
     },
 

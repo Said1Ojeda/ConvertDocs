@@ -16,7 +16,8 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 |---|---|---|
 | Comprimir PDF | Sí | Vuelve a dibujar cada página como imagen más liviana. Tiene tres niveles y cada hoja conserva su tamaño y orientación. |
 | PDF a Word | Sí | Saca el texto con pdf.js. Si la página es escaneada, la lee con OCR. |
-| PDF a Word con formato | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
+| PDF a Word con formato (beta) | Sí | Para escaneos. Lee con OCR y arma la hoja con logos, firmas, sellos, alineación, tamaños y negritas. |
+| PDF a Word con ConvertAPI | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
 | PDF a Excel | No | Usa ConvertAPI. |
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
 | Insertar páginas | Sí | Mete un PDF en medio de otro, después de la página que se escoja. |
@@ -69,6 +70,23 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 
 La primera vez que se usa el OCR tarda unos segundos más, porque tiene que cargar el motor y el modelo de español (unos 5 MB).
 
+### PDF a Word con formato (beta)
+
+Es la opción **Con formato** en PDF a Word. Usa el mismo OCR, pero en lugar de sacar solo el texto trata de dejar el Word como la hoja original:
+
+- Los logos, firmas, sellos y fotos se recortan del escaneo y se pegan en el mismo lugar. Si están al lado del texto, como un logo junto al encabezado, quedan flotando y el texto les da la vuelta.
+- Cada párrafo sale con su alineación (izquierda, centrada, derecha o justificada), su tamaño de letra y sus negritas.
+- Se respetan los márgenes, el tamaño de cada hoja y el espacio entre párrafos.
+- Los renglones cortos, como "Para:" y "De:", se quedan en su propio renglón.
+
+Lo que todavía no hace:
+
+- Las tablas salen como imagen igualita a la original, pero no se pueden editar. Eso viene en la siguiente fase.
+- La letra sale en Arial, porque de un escaneo no se puede saber qué fuente era.
+- Las páginas que ya traen texto salen como en el modo sin internet.
+
+Si una página no se puede armar, sale con el texto solo, igual que en el modo sin internet.
+
 ## Cómo correrlo
 
 Si solo lo quieres usar, entra al enlace de arriba. Si lo quieres tener en tu compu o en el servidor de tu oficina:
@@ -92,7 +110,7 @@ python -m http.server 8000
 
 ## Clave de ConvertAPI
 
-Solo hace falta para PDF a Word con formato y para PDF a Excel.
+Solo hace falta para PDF a Word con ConvertAPI y para PDF a Excel.
 
 - Se pone desde el engrane de arriba y se guarda en el navegador.
 - Si quieres que ya venga puesta en un servidor, copia `config.example.js` como `config.local.js` y pon la clave ahí. Ese archivo está en el `.gitignore`.
