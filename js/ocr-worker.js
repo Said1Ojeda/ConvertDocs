@@ -33,13 +33,22 @@ async function arrancar() {
 }
 
 onmessage = async (e) => {
-    const { id, imagen } = e.data;
+    const { id, imagen, formato } = e.data;
     try {
         await arrancar();
-        Tess.FS.writeFile('/input', new Uint8Array(imagen));
-        if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
-        api.Recognize(null);
-        postMessage({ tipo: 'listo', id, texto: api.GetUTF8Text() });
+        // con formato se deja que tesseract busque bloques y parrafos por toda la hoja
+        // al terminar se regresa al modo normal para no cambiar el ocr de siempre
+        if (formato) api.SetVariable('tessedit_pageseg_mode', '3');
+        try {
+            Tess.FS.writeFile('/input', new Uint8Array(imagen));
+            if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
+            api.Recognize(null);
+            const texto = api.GetUTF8Text();
+            const tsv = formato ? api.GetTSVText(0) : null;
+            postMessage({ tipo: 'listo', id, texto, tsv });
+        } finally {
+            if (formato) api.SetVariable('tessedit_pageseg_mode', '6');
+        }
     } catch (err) {
         postMessage({ tipo: 'error', id, error: String(err && err.message || err) });
     }

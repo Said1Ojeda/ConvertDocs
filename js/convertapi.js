@@ -45,6 +45,7 @@ Object.assign(app, {
             document.getElementById(`${tipo}-input`).addEventListener('change', async (e) => {
                 const file = this.getFiles(e)?.[0];
                 if (file && tipo === 'word' && this.wordMode === 'local') await this.wordLocal(file);
+                else if (file && tipo === 'word' && this.wordMode === 'formato') await this.wordFormato(file);
                 else if (file) await this.convertirConApi(file, tipo);
                 e.target.value = '';
             });

@@ -73,6 +73,11 @@
             <h2 class="text-xl font-bold mb-1">Editar / Separar PDF</h2>
             <p class="text-sm text-gray-500">Elimina, extrae, gira y reordena páginas.</p>
         </div>
+        <div onclick="app.navigate('foliar-pdf')" class="tool-card fol-home group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent transition-all duration-300">
+            <div class="fol-icon-home w-14 h-14 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-hashtag text-2xl"></i></div>
+            <h2 class="text-xl font-bold mb-1">Foliar PDF</h2>
+            <p class="text-sm text-gray-500">Numera las hojas en la esquina que escojas.</p>
+        </div>
         <div onclick="app.navigate('img-to-pdf')" class="tool-card group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent hover:border-yellow-500 transition-all duration-300">
             <div class="w-14 h-14 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-images text-2xl text-yellow-500"></i></div>
             <h2 class="text-xl font-bold mb-1">JPG a PDF</h2>
@@ -162,6 +167,9 @@
                 <button type="button" data-word-mode="local" onclick="app.setWordMode('local')" class="merge-view-btn active-view px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all">
                     <i class="fa-solid fa-laptop mr-1"></i> Sin internet
                 </button>
+                <button type="button" data-word-mode="formato" onclick="app.setWordMode('formato')" class="merge-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Con formato <span class="text-xs font-semibold">beta</span>
+                </button>
                 <button type="button" data-word-mode="api" onclick="app.setWordMode('api')" class="merge-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all">
                     <i class="fa-solid fa-cloud mr-1"></i> ConvertAPI
                 </button>
@@ -174,6 +182,15 @@
                 <span class="text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-check mr-1"></i>PDFs escaneados</span>
                 <span class="text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-check mr-1"></i>No sale de tu compu</span>
                 <span class="text-xs bg-gray-100 dark:bg-gray-700 text-gray-500 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-xmark mr-1"></i>Sin tablas ni formato</span>
+            </div>
+        </div>
+
+        <div id="word-formato-info" class="hidden text-center mb-6">
+            <p class="text-sm text-gray-500 mb-3">Para escaneos. Lee con OCR y trata de dejar el Word como la hoja original, sin internet.</p>
+            <div class="flex justify-center gap-3 flex-wrap">
+                <span class="text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-check mr-1"></i>Logos, firmas y sellos</span>
+                <span class="text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-check mr-1"></i>Alineación, tamaños y negritas</span>
+                <span class="text-xs bg-gray-100 dark:bg-gray-700 text-gray-500 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-image mr-1"></i>Tablas como imagen por ahora</span>
             </div>
         </div>
 
@@ -556,6 +573,94 @@
 </div>
 </div>
 
+<div id="foliar-pdf" class="spa-section max-w-5xl mx-auto" tabindex="-1">
+<div class="animate__animated animate__fadeInUp">
+    <button onclick="app.navigate('home')" class="mb-6 text-gray-500 fol-hover-text font-semibold flex items-center gap-2 transition"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+    <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-10">
+        <h1 class="text-3xl font-black mb-1 text-center">Foliar PDF</h1>
+        <p class="text-center text-gray-500 text-sm mb-6">Ponle número a las hojas, como cuando se folia un expediente</p>
+
+        <label id="fol-label" class="drop-label fol-drop-zone">
+            <input type="file" id="fol-input" accept="application/pdf" class="sr-only">
+            <i class="fa-solid fa-hashtag fol-drop-ico"></i>
+            <div class="fol-btn-pill">Seleccionar PDF</div>
+            <p class="text-sm text-gray-400 mt-1">o arrastra y suelta aquí</p>
+        </label>
+
+        <div id="fol-panel" class="hidden">
+            <div class="fol-archivo">
+                <i class="fa-regular fa-file-pdf"></i>
+                <div class="fol-archivo-txt">
+                    <p id="fol-nombre" class="fol-archivo-nombre"></p>
+                    <p id="fol-paginas" class="text-xs text-gray-400"></p>
+                </div>
+                <label class="fol-cambiar">
+                    <input type="file" id="fol-cambiar" accept="application/pdf" class="sr-only">
+                    Cambiar
+                </label>
+            </div>
+
+            <div class="fol-cuerpo">
+                <div class="fol-opciones">
+                    <label class="fol-campo">Primer número
+                        <input type="number" id="fol-inicio" value="1" min="0">
+                    </label>
+                    <label class="fol-campo">Empezar en la página
+                        <input type="number" id="fol-desde" value="1" min="1">
+                    </label>
+                    <label class="fol-campo">Terminar en la página
+                        <input type="number" id="fol-hasta" value="1" min="1">
+                    </label>
+                    <label class="fol-campo">Esquina
+                        <select id="fol-pos">
+                            <option value="sup-der" selected>Arriba a la derecha</option>
+                            <option value="sup-centro">Arriba al centro</option>
+                            <option value="sup-izq">Arriba a la izquierda</option>
+                            <option value="inf-der">Abajo a la derecha</option>
+                            <option value="inf-centro">Abajo al centro</option>
+                            <option value="inf-izq">Abajo a la izquierda</option>
+                        </select>
+                    </label>
+                    <label class="fol-campo">Cómo se ve
+                        <select id="fol-formato">
+                            <option value="num" selected>Solo el número, 1</option>
+                            <option value="folio">Folio 1</option>
+                            <option value="pagina">Página 1 de 10</option>
+                        </select>
+                    </label>
+                    <label class="fol-campo">Tamaño
+                        <select id="fol-tam">
+                            <option value="10">Pequeño</option>
+                            <option value="12" selected>Normal</option>
+                            <option value="16">Grande</option>
+                            <option value="22">Muy grande</option>
+                        </select>
+                    </label>
+                    <label class="fol-check">
+                        <input type="checkbox" id="fol-fondo">
+                        Fondo blanco detrás del número, para hojas escaneadas
+                    </label>
+                    <p class="text-xs text-gray-400 fol-ayuda">Si la carátula no lleva número, empieza en la página 2. El número siempre sale derecho aunque la hoja esté de lado.</p>
+                </div>
+
+                <div class="fol-vista">
+                    <canvas id="fol-canvas"></canvas>
+                    <div class="fol-vista-nav">
+                        <button id="fol-ant" type="button" title="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="fol-vista-num"></span>
+                        <button id="fol-sig" type="button" title="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <p id="fol-vista-nota" class="text-xs text-gray-400 text-center"></p>
+                </div>
+            </div>
+
+            <button id="btn-foliar" class="fol-btn-generar w-full mt-6"><i class="fa-solid fa-hashtag"></i> Foliar y descargar</button>
+        </div>
+        <div id="fol-status" aria-live="polite" class="mt-4 text-sm font-semibold fol-status text-center"></div>
+    </div>
+</div>
+</div>
+
 <div id="img-to-pdf" class="spa-section max-w-3xl mx-auto" tabindex="-1">
 <div class="animate__animated animate__fadeInUp">
     <button onclick="app.navigate('home')" class="mb-6 text-gray-500 hover:text-yellow-500 font-semibold flex items-center gap-2 transition"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
@@ -583,9 +688,12 @@
 <script src="js/convertapi.js"></script>
 <script src="js/docx.js"></script>
 <script src="js/word-local.js"></script>
+<script src="js/maqueta.js"></script>
+<script src="js/word-formato.js"></script>
 <script src="js/unir.js"></script>
 <script src="js/separar.js"></script>
 <script src="js/insertar.js"></script>
+<script src="js/foliar.js"></script>
 <script src="js/imagenes.js"></script>
 <script src="js/main.js"></script>
 </body>

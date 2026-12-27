@@ -14,13 +14,15 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 
 | Herramienta | Sin internet | Cómo |
 |---|---|---|
-| Comprimir PDF | Sí | Vuelve a dibujar cada página como imagen más liviana. Tiene tres niveles. |
+| Comprimir PDF | Sí | Vuelve a dibujar cada página como imagen más liviana. Tiene tres niveles y cada hoja conserva su tamaño y orientación. |
 | PDF a Word | Sí | Saca el texto con pdf.js. Si la página es escaneada, la lee con OCR. |
-| PDF a Word con formato | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
+| PDF a Word con formato (beta) | Sí | Para escaneos. Lee con OCR y arma la hoja con logos, firmas, sellos, alineación, tamaños y negritas. |
+| PDF a Word con ConvertAPI | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
 | PDF a Excel | No | Usa ConvertAPI. |
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
 | Insertar páginas | Sí | Mete un PDF en medio de otro, después de la página que se escoja. |
 | Editar / separar PDF | Sí | Se escogen las páginas que se quedan o las que se van, se giran, se ponen en vertical u horizontal y se cambian de orden. |
+| Foliar PDF | Sí | Le pone número a cada hoja en la esquina que se escoja. |
 | JPG / PNG a PDF | Sí | Cada imagen queda como una página. |
 
 ### Editar PDF
@@ -43,6 +45,20 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 - Con "Insertar otro en este" el resultado pasa a ser el principal, para meterle más cosas en otras partes.
 - El documento principal no se arma de nuevo, solo se le agregan las páginas, así que no pierde sus marcadores.
 
+### Foliar PDF
+
+- Se escoge el primer número y en qué página empieza y termina, por si la carátula no lleva.
+- El número puede ir en cualquiera de las seis posiciones, arriba o abajo, a la izquierda, al centro o a la derecha.
+- Sale como `7`, `Folio 7` o `Página 7 de 20`, en cuatro tamaños.
+- Tiene la opción de ponerle fondo blanco al número para que se lea bien en hojas escaneadas.
+- La vista previa enseña cómo queda cada página antes de descargar.
+- El número sale derecho aunque la hoja venga girada, y el PDF no pierde sus marcadores.
+
+### Comprimir PDF
+
+- Cada hoja sale con su mismo tamaño, sea carta, oficio u horizontal.
+- Si el PDF ya venía liviano y comprimido pesaría más, se descarga el original.
+
 ### PDF a Word sin internet
 
 ![PDF a Word](docs/pdf-a-word.png)
@@ -53,6 +69,23 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 - No copia tablas ni formato. Para eso está el modo ConvertAPI.
 
 La primera vez que se usa el OCR tarda unos segundos más, porque tiene que cargar el motor y el modelo de español (unos 5 MB).
+
+### PDF a Word con formato (beta)
+
+Es la opción **Con formato** en PDF a Word. Usa el mismo OCR, pero en lugar de sacar solo el texto trata de dejar el Word como la hoja original:
+
+- Los logos, firmas, sellos y fotos se recortan del escaneo y se pegan en el mismo lugar. Si están al lado del texto, como un logo junto al encabezado, quedan flotando y el texto les da la vuelta.
+- Cada párrafo sale con su alineación (izquierda, centrada, derecha o justificada), su tamaño de letra y sus negritas.
+- Se respetan los márgenes, el tamaño de cada hoja y el espacio entre párrafos.
+- Los renglones cortos, como "Para:" y "De:", se quedan en su propio renglón.
+
+Lo que todavía no hace:
+
+- Las tablas salen como imagen igualita a la original, pero no se pueden editar. Eso viene en la siguiente fase.
+- La letra sale en Arial, porque de un escaneo no se puede saber qué fuente era.
+- Las páginas que ya traen texto salen como en el modo sin internet.
+
+Si una página no se puede armar, sale con el texto solo, igual que en el modo sin internet.
 
 ## Cómo correrlo
 
@@ -77,7 +110,7 @@ python -m http.server 8000
 
 ## Clave de ConvertAPI
 
-Solo hace falta para PDF a Word con formato y para PDF a Excel.
+Solo hace falta para PDF a Word con ConvertAPI y para PDF a Excel.
 
 - Se pone desde el engrane de arriba y se guarda en el navegador.
 - Si quieres que ya venga puesta en un servidor, copia `config.example.js` como `config.local.js` y pon la clave ahí. Ese archivo está en el `.gitignore`.
@@ -101,6 +134,7 @@ js/
   unir.js
   separar.js
   insertar.js       meter un pdf en medio de otro
+  foliar.js         numerar las hojas
   imagenes.js
 vendor/             librerías locales
 ```
