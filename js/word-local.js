@@ -53,6 +53,15 @@ Object.assign(app, {
         });
     },
 
+    // pedidos extra del modo con formato
+    ocrPedir(pedido, buffer, extra = {}) {
+        return new Promise((resolve, reject) => {
+            const id = ++this._ocrId;
+            this._ocrPendientes.set(id, { resolve, reject, completo: true });
+            this.ocrWorker().postMessage({ id, imagen: buffer, pedido, ...extra }, [buffer]);
+        });
+    },
+
     // pdf.js da pedacitos de texto sueltos con su posicion, aca se arman lineas y parrafos
     textoAParrafos(items) {
         const piezas = items.filter(it => it.str && it.str.trim());
