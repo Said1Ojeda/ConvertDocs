@@ -32,8 +32,53 @@ async function arrancar() {
     }
 }
 
+// pedidos del modo con formato, cada uno trabaja sobre la misma imagen
+const pedidos = {
+    // inclinacion de la hoja en radianes
+    angulo({ imagen }) {
+        api.SetVariable('tessedit_pageseg_mode', '3');
+        Tess.FS.writeFile('/input', new Uint8Array(imagen));
+        if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
+        api.FindLines();
+        return { angulo: api.GetGradient() || 0 };
+    },
+    // que tan seguro lee la hoja, para saber si esta al derecho
+    confianza({ imagen }) {
+        api.SetVariable('tessedit_pageseg_mode', '6');
+        Tess.FS.writeFile('/input', new Uint8Array(imagen));
+        if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
+        api.Recognize(null);
+        return { confianza: api.MeanTextConf() };
+    },
+    // lee cada celda por separado
+    zonas({ imagen, zonas }) {
+        Tess.FS.writeFile('/input', new Uint8Array(imagen));
+        api.SetVariable('tessedit_pageseg_mode', '6');
+        if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
+        return {
+            tsvs: zonas.map((z, i) => {
+                api.SetRectangle(z.x, z.y, z.w, z.h);
+                api.Recognize(null);
+                postMessage({ tipo: 'avance', pct: Math.round((i + 1) / zonas.length * 100) });
+                return api.GetTSVText(0);
+            }),
+        };
+    },
+};
+
 onmessage = async (e) => {
-    const { id, imagen, formato } = e.data;
+    const { id, imagen, formato, pedido } = e.data;
+    if (pedido) {
+        try {
+            await arrancar();
+            postMessage({ tipo: 'listo', id, ...pedidos[pedido](e.data) });
+        } catch (err) {
+            postMessage({ tipo: 'error', id, error: String(err && err.message || err) });
+        } finally {
+            if (api) api.SetVariable('tessedit_pageseg_mode', '6');
+        }
+        return;
+    }
     try {
         await arrancar();
         // con formato se deja que tesseract busque bloques y parrafos por toda la hoja

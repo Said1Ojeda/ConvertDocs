@@ -16,7 +16,7 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 |---|---|---|
 | Comprimir PDF | Sí | Vuelve a dibujar cada página como imagen más liviana. Tiene tres niveles y cada hoja conserva su tamaño y orientación. |
 | PDF a Word | Sí | Saca el texto con pdf.js. Si la página es escaneada, la lee con OCR. |
-| PDF a Word con formato (beta) | Sí | Para escaneos. Lee con OCR y arma la hoja con logos, firmas, sellos, alineación, tamaños y negritas. |
+| PDF a Word con formato (beta) | Sí | Lee con OCR y arma la hoja con tablas con bordes, logos, firmas, sellos, alineación, tamaños y negritas. |
 | PDF a Word con ConvertAPI | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
 | PDF a Excel | No | Usa ConvertAPI. |
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
@@ -78,12 +78,14 @@ Es la opción **Con formato** en PDF a Word. Usa el mismo OCR, pero en lugar de 
 - Cada párrafo sale con su alineación (izquierda, centrada, derecha o justificada), su tamaño de letra y sus negritas.
 - Se respetan los márgenes, el tamaño de cada hoja y el espacio entre párrafos.
 - Los renglones cortos, como "Para:" y "De:", se quedan en su propio renglón.
+- Las tablas con bordes salen como tablas de Word, con sus celdas combinadas y sus colores de fondo.
+- Si la hoja viene torcida, de lado o de cabeza, primero la endereza.
+- Si el PDF ya trae texto, usa ese texto exacto en lugar del OCR.
 
 Lo que todavía no hace:
 
-- Las tablas salen como imagen igualita a la original, pero no se pueden editar. Eso viene en la siguiente fase.
+- Las tablas sin bordes salen como texto normal.
 - La letra sale en Arial, porque de un escaneo no se puede saber qué fuente era.
-- Las páginas que ya traen texto salen como en el modo sin internet.
 
 Si una página no se puede armar, sale con el texto solo, igual que en el modo sin internet.
 
@@ -131,6 +133,9 @@ js/
   word-local.js     pdf a word sin internet
   ocr-worker.js     el ocr, corre aparte para no congelar la página
   docx.js           arma el .docx
+  word-formato.js   pdf a word con formato
+  maqueta.js        párrafos, tamaños y recortes de la hoja
+  tablas.js         busca las tablas con bordes
   unir.js
   separar.js
   insertar.js       meter un pdf en medio de otro
