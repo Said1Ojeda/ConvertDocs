@@ -553,10 +553,31 @@ body.ins-arrastrando #ins-action-bar { opacity: 0; pointer-events: none; }
 .dark .fol-check { color: #d1d5db; }
 .fol-check input { width: 18px; height: 18px; accent-color: #4f46e5; }
 .fol-ayuda { grid-column: 1 / -1; }
+.fol-campo input.fol-mal { border-color: #ef4444; outline-color: #ef4444; }
+.fol-ancho { grid-column: 1 / -1; }
+.fol-mas { grid-column: 1 / -1; border: 1px solid #e5e7eb; border-radius: 12px; }
+.dark .fol-mas { border-color: #4b5563; }
+.fol-mas summary { cursor: pointer; padding: 10px 14px; font-size: 13px; font-weight: 700; color: #4f46e5; }
+.dark .fol-mas summary { color: #a5b4fc; }
+.fol-mas-cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 14px 14px; }
+@media (max-width: 640px) { .fol-mas-cuerpo { grid-template-columns: 1fr; } }
+.fol-aviso { font-size: 13px; font-weight: 600; color: #92400e; background: #fef3c7; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; }
+.dark .fol-aviso { color: #fde68a; background: rgba(217,119,6,.2); }
 
 .fol-vista { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; background: #f3f4f6; border-radius: 16px; }
 .dark .fol-vista { background: #111827; }
-.fol-vista canvas { max-width: 100%; box-shadow: 0 2px 10px rgba(0,0,0,.15); border-radius: 4px; background: #fff; }
+.fol-hoja { position: relative; max-width: 100%; line-height: 0; }
+.fol-agarre { position: absolute; box-sizing: border-box; border: 1.5px dashed #6366f1; border-radius: 3px; cursor: grab; touch-action: none; }
+.fol-agarre::after { content: ''; position: absolute; inset: -12px; }
+.fol-agarre:active { cursor: grabbing; }
+.fol-agarre:hover, .fol-agarre:focus { background: rgba(99,102,241,.15); outline: none; }
+.fol-agarre.hidden, .fol-aviso.hidden, .fol-otro.hidden, .fol-regresar.hidden { display: none; }
+.fol-regresar { font-size: 12px; font-weight: 700; color: #4f46e5; background: none; border: none; cursor: pointer; }
+.dark .fol-regresar { color: #a5b4fc; }
+.fol-otro { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid #c7d2fe; border-radius: .75rem; font-size: 14px; font-weight: 700; color: #4f46e5; cursor: pointer; }
+.fol-otro:hover { background: rgba(79,70,229,.05); }
+.dark .fol-otro { color: #a5b4fc; border-color: rgba(99,102,241,.45); }
+.fol-vista canvas { max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0,0,0,.15); border-radius: 4px; background: #fff; }
 .fol-vista-nav { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; }
 .fol-vista-nav button { width: 34px; height: 34px; border-radius: 9999px; border: 1px solid #d1d5db; background: #fff; color: #4f46e5; cursor: pointer; }
 .dark .fol-vista-nav button { background: #1f2937; border-color: #4b5563; color: #a5b4fc; }

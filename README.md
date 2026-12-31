@@ -22,7 +22,7 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
 | Insertar páginas | Sí | Mete un PDF en medio de otro, después de la página que se escoja. |
 | Editar / separar PDF | Sí | Se escogen las páginas que se quedan o las que se van, se giran, se ponen en vertical u horizontal y se cambian de orden. |
-| Foliar PDF | Sí | Le pone número a cada hoja en la esquina que se escoja. |
+| Foliar PDF | Sí | Le pone número a cada hoja donde se escoja y puede sacar el reporte de foliación. |
 | JPG / PNG a PDF | Sí | Cada imagen queda como una página. |
 
 ### Editar PDF
@@ -48,8 +48,14 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 ### Foliar PDF
 
 - Se escoge el primer número y en qué página empieza y termina, por si la carátula no lleva.
-- El número puede ir en cualquiera de las seis posiciones, arriba o abajo, a la izquierda, al centro o a la derecha.
-- Sale como `7`, `Folio 7` o `Página 7 de 20`, en cuatro tamaños.
+- El número puede ir en seis posiciones, y si ahí estorba se arrastra en la vista previa a donde quede mejor.
+- Sale como `7`, `0007`, `7 (siete)`, `Folio 7` o `Página 7 de 20`, en cuatro tamaños y en negro, azul o rojo.
+- Se puede numerar de la última página a la primera, para expedientes que se folian de atrás para adelante.
+- Si se escaneó por los dos lados, se puede numerar solo el frente de cada hoja.
+- Se pueden dejar páginas sin número, por ejemplo `5, 8-10`.
+- Al final se le puede agregar una hoja con el reporte: primer y último folio, total, páginas sin número y espacio para la firma.
+- Si el expediente viene en varios PDFs, al terminar uno se puede seguir la numeración en el otro.
+- Si el PDF trae firma electrónica avisa antes, porque al escribirle encima la firma deja de ser válida.
 - Tiene la opción de ponerle fondo blanco al número para que se lea bien en hojas escaneadas.
 - La vista previa enseña cómo queda cada página antes de descargar.
 - El número sale derecho aunque la hoja venga girada, y el PDF no pierde sus marcadores.

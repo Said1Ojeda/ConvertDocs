@@ -76,7 +76,7 @@
         <div onclick="app.navigate('foliar-pdf')" class="tool-card fol-home group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent transition-all duration-300">
             <div class="fol-icon-home w-14 h-14 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-hashtag text-2xl"></i></div>
             <h2 class="text-xl font-bold mb-1">Foliar PDF</h2>
-            <p class="text-sm text-gray-500">Numera las hojas en la esquina que escojas.</p>
+            <p class="text-sm text-gray-500">Numera las hojas de un expediente y saca el reporte.</p>
         </div>
         <div onclick="app.navigate('img-to-pdf')" class="tool-card group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-xl cursor-pointer border border-transparent hover:border-yellow-500 transition-all duration-300">
             <div class="w-14 h-14 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-images text-2xl text-yellow-500"></i></div>
@@ -600,6 +600,8 @@
                 </label>
             </div>
 
+            <p id="fol-firmado" class="fol-aviso hidden"><i class="fa-solid fa-triangle-exclamation"></i> Este PDF trae firma electrónica. Al ponerle los folios la firma deja de ser válida, lo mejor es foliar primero y firmar después.</p>
+
             <div class="fol-cuerpo">
                 <div class="fol-opciones">
                     <label class="fol-campo">Primer número
@@ -624,6 +626,8 @@
                     <label class="fol-campo">Cómo se ve
                         <select id="fol-formato">
                             <option value="num" selected>Solo el número, 1</option>
+                            <option value="ceros">Con ceros, 0001</option>
+                            <option value="letras">Con letras, 1 (uno)</option>
                             <option value="folio">Folio 1</option>
                             <option value="pagina">Página 1 de 10</option>
                         </select>
@@ -636,27 +640,67 @@
                             <option value="22">Muy grande</option>
                         </select>
                     </label>
-                    <label class="fol-check">
-                        <input type="checkbox" id="fol-fondo">
-                        Fondo blanco detrás del número, para hojas escaneadas
+                    <label class="fol-campo">Color
+                        <select id="fol-color">
+                            <option value="negro" selected>Negro</option>
+                            <option value="azul">Azul</option>
+                            <option value="rojo">Rojo</option>
+                        </select>
                     </label>
+                    <label class="fol-check">
+                        <input type="checkbox" id="fol-reporte">
+                        Agregar al final una hoja con el reporte de foliación
+                    </label>
+                    <details id="fol-mas" class="fol-mas">
+                        <summary>Más opciones</summary>
+                        <div class="fol-mas-cuerpo">
+                            <label class="fol-campo">Orden
+                                <select id="fol-orden">
+                                    <option value="normal" selected>De la primera a la última</option>
+                                    <option value="reves">De la última a la primera</option>
+                                </select>
+                            </label>
+                            <label class="fol-campo">Qué se numera
+                                <select id="fol-caras">
+                                    <option value="todas" selected>Todas las páginas</option>
+                                    <option value="frente">Solo el frente de cada hoja</option>
+                                </select>
+                            </label>
+                            <label class="fol-campo fol-ancho">Páginas sin número
+                                <input type="text" id="fol-saltar" placeholder="Ninguna, o por ejemplo 5, 8-10" autocomplete="off">
+                            </label>
+                            <label class="fol-check">
+                                <input type="checkbox" id="fol-fondo">
+                                Fondo blanco detrás del número, para hojas escaneadas
+                            </label>
+                            <p class="text-xs text-gray-400 fol-ayuda">Solo el frente es para lo escaneado por los dos lados, donde una página es el frente y la que sigue es el reverso.</p>
+                        </div>
+                    </details>
                     <p class="text-xs text-gray-400 fol-ayuda">Si la carátula no lleva número, empieza en la página 2. El número siempre sale derecho aunque la hoja esté de lado.</p>
                 </div>
 
                 <div class="fol-vista">
-                    <canvas id="fol-canvas"></canvas>
+                    <div class="fol-hoja">
+                        <canvas id="fol-canvas"></canvas>
+                        <div id="fol-agarre" class="fol-agarre hidden" tabindex="0" role="button" aria-label="Mover el número, también con las flechas del teclado"></div>
+                    </div>
                     <div class="fol-vista-nav">
                         <button id="fol-ant" type="button" title="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>
                         <span id="fol-vista-num"></span>
                         <button id="fol-sig" type="button" title="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                     <p id="fol-vista-nota" class="text-xs text-gray-400 text-center"></p>
+                    <button id="fol-regresar" type="button" class="fol-regresar hidden"><i class="fa-solid fa-rotate-left"></i> Regresarlo a la esquina</button>
                 </div>
             </div>
 
             <button id="btn-foliar" class="fol-btn-generar w-full mt-6"><i class="fa-solid fa-hashtag"></i> Foliar y descargar</button>
         </div>
         <div id="fol-status" aria-live="polite" class="mt-4 text-sm font-semibold fol-status text-center"></div>
+        <label id="fol-otro" class="fol-otro hidden">
+            <input type="file" id="fol-otro-input" accept="application/pdf" class="sr-only">
+            <i class="fa-solid fa-forward"></i> Foliar otro PDF y seguir en el <span id="fol-otro-num"></span>
+        </label>
     </div>
 </div>
 </div>
