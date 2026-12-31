@@ -1,8 +1,8 @@
 // pdf a word sin internet
 // si la pagina trae texto se saca directo con pdf.js, si es escaneada se le pasa ocr
-// no copia el formato ni las tablas, eso solo lo hace ConvertAPI, pero el texto sale completo
+// no copia el formato ni las tablas, eso lo hace word-formato.js, pero el texto sale completo
 Object.assign(app, {
-    wordMode: 'local',
+    wordMode: 'formato',
     _ocrWorker: null,
     _ocrPendientes: new Map(),
     _ocrId: 0,
@@ -185,7 +185,7 @@ Object.assign(app, {
             this.download(Docx.crear(paginas), nombre);
 
             status.innerText = usoOcr
-                ? `¡Listo! ${usoOcr} página${usoOcr !== 1 ? 's' : ''} se leyeron con OCR, revisa el texto por si algo salió raro.`
+                ? `¡Listo! ${usoOcr === 1 ? '1 página se leyó' : `${usoOcr} páginas se leyeron`} con OCR, revisa el texto por si algo salió raro.`
                 : '¡Listo! Descargado sin usar internet.';
             this.toast('PDF convertido a Word ✓');
         } catch (err) {

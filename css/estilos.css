@@ -586,3 +586,13 @@ body.ins-arrastrando #ins-action-bar { opacity: 0; pointer-events: none; }
 .fol-btn-generar { background: #4f46e5; color: #fff; padding: 1rem; border-radius: .75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s; }
 .fol-btn-generar:hover { background: #4338ca; }
 .fol-btn-generar:disabled { opacity: .6; cursor: default; }
+
+/* pdf a excel */
+.excel-juntar { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #4b5563; cursor: pointer; text-align: left; }
+.dark .excel-juntar { color: #d1d5db; }
+.excel-juntar input { width: 18px; height: 18px; accent-color: #16a34a; flex-shrink: 0; }
+
+/* botones para escoger como convertir, en el cel van uno debajo del otro */
+@media (max-width: 480px) {
+    .modos { flex-direction: column; width: 100%; }
+}

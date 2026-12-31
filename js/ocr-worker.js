@@ -51,12 +51,14 @@ const pedidos = {
         return { confianza: api.MeanTextConf() };
     },
     // lee cada celda por separado
-    zonas({ imagen, zonas }) {
+    zonas({ imagen, zonas, modos, letras }) {
         Tess.FS.writeFile('/input', new Uint8Array(imagen));
         api.SetVariable('tessedit_pageseg_mode', '6');
         if (api.SetImageFile(1, 0) === 1) throw new Error('No pudo leer la imagen');
+        api.SetVariable('tessedit_char_whitelist', letras || '');
         return {
             tsvs: zonas.map((z, i) => {
+                if (modos) api.SetVariable('tessedit_pageseg_mode', modos[i]);
                 api.SetRectangle(z.x, z.y, z.w, z.h);
                 api.Recognize(null);
                 postMessage({ tipo: 'avance', pct: Math.round((i + 1) / zonas.length * 100) });
@@ -75,7 +77,7 @@ onmessage = async (e) => {
         } catch (err) {
             postMessage({ tipo: 'error', id, error: String(err && err.message || err) });
         } finally {
-            if (api) api.SetVariable('tessedit_pageseg_mode', '6');
+            if (api) { api.SetVariable('tessedit_pageseg_mode', '6'); api.SetVariable('tessedit_char_whitelist', ''); }
         }
         return;
     }

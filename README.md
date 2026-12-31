@@ -15,10 +15,10 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 | Herramienta | Sin internet | Cómo |
 |---|---|---|
 | Comprimir PDF | Sí | Vuelve a dibujar cada página como imagen más liviana. Tiene tres niveles y cada hoja conserva su tamaño y orientación. |
-| PDF a Word | Sí | Saca el texto con pdf.js. Si la página es escaneada, la lee con OCR. |
-| PDF a Word con formato (beta) | Sí | Lee con OCR y arma la hoja con tablas con bordes, logos, firmas, sellos, alineación, tamaños y negritas. |
-| PDF a Word con ConvertAPI | No | Usa ConvertAPI y respeta tablas, imágenes y colores. |
-| PDF a Excel | No | Usa ConvertAPI. |
+| PDF a Word | Sí | Deja el Word como la hoja original, con su letra, tamaños, colores, tablas, imágenes, encabezados y pies. Los escaneados los lee con OCR. |
+| PDF a Word, solo texto | Sí | Saca el texto corrido, sin formato. |
+| PDF a Excel | Sí | Saca las tablas con sus celdas combinadas, bordes y colores. Los números, montos, porcentajes y fechas quedan como valores. |
+| PDF a Word y Excel con ConvertAPI | No | Queda como otra opción para quien tenga clave. |
 | Unir PDF | Sí | Se arrastran las miniaturas para escoger el orden. |
 | Insertar páginas | Sí | Mete un PDF en medio de otro, después de la página que se escoja. |
 | Editar / separar PDF | Sí | Se escogen las páginas que se quedan o las que se van, se giran, se ponen en vertical u horizontal y se cambian de orden. |
@@ -65,35 +65,45 @@ Gratis, sin registrarse y sin límite de archivos. Como todo corre en tu navegad
 - Cada hoja sale con su mismo tamaño, sea carta, oficio u horizontal.
 - Si el PDF ya venía liviano y comprimido pesaría más, se descarga el original.
 
-### PDF a Word sin internet
+### PDF a Word
 
 ![PDF a Word](docs/pdf-a-word.png)
 
-- Si la página trae texto, se saca directo y se arman los párrafos según la posición de cada renglón.
-- Si la página es una foto o un escaneo, se le pasa OCR en español con Tesseract.
-- El `.docx` se arma en el navegador, sin librerías.
-- No copia tablas ni formato. Para eso está el modo ConvertAPI.
+Es la opción **Igual al PDF**. Si el PDF trae texto no se adivina nada, se lee por dentro qué letra, tamaño, color y posición tiene cada cosa:
 
-La primera vez que se usa el OCR tarda unos segundos más, porque tiene que cargar el motor y el modelo de español (unos 5 MB).
+- El tipo de letra sale con su nombre. Si es una que no trae Windows ni Office y tampoco está instalada, se usa la más parecida y se ajusta el espacio entre letras para que mida lo mismo.
+- Los renglones se cortan en el mismo lugar, con su alineación, sangrías, interlineado y espacio entre párrafos.
+- Las tablas llevan sus celdas combinadas, bordes, colores de fondo y el alto de cada fila. También las que solo traen rayas horizontales o ninguna.
+- Los textos en columnas, los índices con puntitos, las notas en superíndice, los subrayados y las viñetas se respetan.
+- Lo que se repite arriba y abajo de cada hoja queda como encabezado y pie de página de Word, y el número de página se cuenta solo.
+- Los logos, fotos, gráficas y membretes van en su lugar.
 
-### PDF a Word con formato (beta)
+Si la hoja es escaneada:
 
-Es la opción **Con formato** en PDF a Word. Usa el mismo OCR, pero en lugar de sacar solo el texto trata de dejar el Word como la hoja original:
+- Se endereza, se lee con OCR en español a 300 puntos y pasa por el mismo acomodo.
+- El tipo de letra se reconoce comparando lo que mide cada palabra contra las letras más usadas.
+- Las firmas, sellos y logos se recortan y se pegan en su lugar.
+- Los números de las tablas que se leen con duda se vuelven a leer, y al final se avisa cuáles hay que revisar.
+- Si una celda de plano no se pudo leer va el pedazo original como imagen, para que el dato no se pierda.
 
-- Los logos, firmas, sellos y fotos se recortan del escaneo y se pegan en el mismo lugar. Si están al lado del texto, como un logo junto al encabezado, quedan flotando y el texto les da la vuelta.
-- Cada párrafo sale con su alineación (izquierda, centrada, derecha o justificada), su tamaño de letra y sus negritas.
-- Se respetan los márgenes, el tamaño de cada hoja y el espacio entre párrafos.
-- Los renglones cortos, como "Para:" y "De:", se quedan en su propio renglón.
-- Las tablas con bordes salen como tablas de Word, con sus celdas combinadas y sus colores de fondo.
-- Si la hoja viene torcida, de lado o de cabeza, primero la endereza.
-- Si el PDF ya trae texto, usa ese texto exacto en lugar del OCR.
+La opción **Solo texto** saca el texto corrido, sin tablas ni formato.
 
 Lo que todavía no hace:
 
-- Las tablas sin bordes salen como texto normal.
-- La letra sale en Arial, porque de un escaneo no se puede saber qué fuente era.
+- Los PDF con un diseño muy cargado, como revistas o folletos, no siempre quedan calcados.
+- El texto en curva o girado que no está en una tabla sale como imagen.
+- En un escaneado no se distinguen las cursivas.
+- El OCR se puede equivocar, sobre todo con letra muy chica o copias borrosas. Los números siempre hay que revisarlos contra el original.
 
-Si una página no se puede armar, sale con el texto solo, igual que en el modo sin internet.
+La primera vez que se usa el OCR tarda unos segundos más, porque tiene que cargar el motor y el modelo de español (unos 5 MB).
+
+### PDF a Excel
+
+- Cada tabla queda en su cuadrícula, con celdas combinadas, bordes, colores y tipo de letra.
+- `Q 1,234.50`, `12.5%`, `(350.00)` y `30/12/2026` quedan como números y fechas con ese mismo formato, listos para sumar u ordenar.
+- Los DPI, NIT, teléfonos y códigos como `0045` se quedan como texto para no perder ceros ni dígitos.
+- Si una tabla sigue en varias páginas se junta en una sola hoja y el título repetido solo va una vez. Se puede quitar esa opción para tener una hoja por página.
+- También sirve con escaneados.
 
 ## Cómo correrlo
 
@@ -118,7 +128,7 @@ python -m http.server 8000
 
 ## Clave de ConvertAPI
 
-Solo hace falta para PDF a Word con ConvertAPI y para PDF a Excel.
+Es opcional. Solo hace falta si se quiere usar ConvertAPI en lugar de la conversión del navegador.
 
 - Se pone desde el engrane de arriba y se guarda en el navegador.
 - Si quieres que ya venga puesta en un servidor, copia `config.example.js` como `config.local.js` y pon la clave ahí. Ese archivo está en el `.gitignore`.
@@ -136,12 +146,23 @@ js/
   app.js            navegación, toasts, clave de la API
   comprimir.js
   convertapi.js     pdf a word y excel con la API
-  word-local.js     pdf a word sin internet
+  hojas.js          lee el pdf hoja por hoja para word y excel
+  lector.js         saca letras, rayas e imágenes de un pdf con texto
+  escaneo.js        lo mismo pero de una hoja escaneada, con ocr
   ocr-worker.js     el ocr, corre aparte para no congelar la página
-  docx.js           arma el .docx
-  word-formato.js   pdf a word con formato
-  maqueta.js        párrafos, tamaños y recortes de la hoja
-  tablas.js         busca las tablas con bordes
+  maqueta.js        busca logos y firmas en una hoja escaneada
+  tablas.js         busca las rayas de las tablas en una hoja escaneada
+  fuentes.js        nombres y medidas de los tipos de letra
+  acomodo.js        arma renglones, tablas, encabezados y pies
+  parrafos.js       arma párrafos, columnas y alineación
+  word-formato.js   pdf a word
+  word-xml.js       escribe el .docx
+  word-local.js     pdf a word, solo texto
+  docx.js           el .docx de solo texto
+  excel-local.js    pdf a excel
+  rejilla.js        acomoda todo en filas y columnas y reconoce los números
+  xlsx-xml.js       escribe el .xlsx
+  zip.js            los .docx y .xlsx son un zip
   unir.js
   separar.js
   insertar.js       meter un pdf en medio de otro

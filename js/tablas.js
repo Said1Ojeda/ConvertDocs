@@ -30,12 +30,13 @@ const Tablas = {
         const en = horizontal ? (f, k) => m[f * w + k] : (f, k) => m[k * w + f];
         const sueltos = [];
         for (let f = 1; f < filas - 1; f++) {
-            let ini = -1, fin = -1;
+            let ini = -1, fin = -1, llenos = 0;
             for (let k = 0; k <= largo; k++) {
                 const si = k < largo && (en(f, k) || en(f - 1, k) || en(f + 1, k));
-                if (si) { if (ini < 0) ini = k; fin = k; }
+                if (si) { if (ini < 0) { ini = k; llenos = 0; } fin = k; llenos++; }
                 else if (ini >= 0 && (k - fin > 4 || k === largo)) {
-                    if (fin - ini >= min) sueltos.push({ f, a: ini, b: fin });
+                    // un renglon de letras tambien parece raya pero trae muchos huequitos
+                    if (fin - ini >= min && llenos >= (fin - ini + 1) * 0.93) sueltos.push({ f, a: ini, b: fin });
                     ini = -1;
                 }
             }
@@ -59,7 +60,8 @@ const Tablas = {
         return out.map(u => u.reduce((a, b) => a + b, 0) / u.length);
     },
 
-    buscar(g) {
+    // las tablas y las rayas que quedaron sueltas, como la de una firma o un subrayado
+    buscarTodo(g) {
         const { width: w, height: h } = g;
         const H = this.segmentos(this.marcar(g, true), w, h, true);
         const V = this.segmentos(this.marcar(g, false), w, h, false);
@@ -73,8 +75,10 @@ const Tablas = {
         const grupos = {};
         H.forEach((s, i) => (grupos[raiz(i)] = grupos[raiz(i)] || { H: [], V: [] }).H.push(s));
         V.forEach((s, j) => (grupos[raiz(H.length + j)] = grupos[raiz(H.length + j)] || { H: [], V: [] }).V.push(s));
-        return Object.values(grupos).map(gr => this.cuadricula(gr)).filter(Boolean)
-            .sort((a, b) => a.y - b.y);
+        const tablas = Object.values(grupos).map(gr => this.cuadricula(gr)).filter(Boolean).sort((a, b) => a.y - b.y);
+        const libre = s => !tablas.some(t => (s.horizontal ? s.f : (s.a + s.b) / 2) > t.y - T && (s.horizontal ? s.f : (s.a + s.b) / 2) < t.y + t.h + T && (s.horizontal ? (s.a + s.b) / 2 : s.f) > t.x - T && (s.horizontal ? (s.a + s.b) / 2 : s.f) < t.x + t.w + T);
+        const sueltas = [...H.filter(s => s.b - s.a > 80).map(s => ({ ...s, horizontal: true })), ...V.filter(s => s.b - s.a > 130).map(s => ({ ...s, horizontal: false }))].filter(libre);
+        return { tablas, sueltas };
     },
 
     cuadricula({ H, V }) {

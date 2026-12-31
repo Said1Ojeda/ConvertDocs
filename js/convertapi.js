@@ -46,6 +46,7 @@ Object.assign(app, {
                 const file = this.getFiles(e)?.[0];
                 if (file && tipo === 'word' && this.wordMode === 'local') await this.wordLocal(file);
                 else if (file && tipo === 'word' && this.wordMode === 'formato') await this.wordFormato(file);
+                else if (file && tipo === 'excel' && this.excelMode === 'local') await this.excelLocal(file);
                 else if (file) await this.convertirConApi(file, tipo);
                 e.target.value = '';
             });
